@@ -9,12 +9,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/transactions")
 @RequiredArgsConstructor
 @CrossOrigin(origins = "http://localhost:5173")
 public class TransactionController {
+
     private final TransactionService service;
 
     @GetMapping
@@ -23,7 +25,7 @@ public class TransactionController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Transaction> getTransactionById(@PathVariable String id) {
+    public ResponseEntity<Transaction> getTransactionById(@PathVariable UUID id) {
         return service.getTransactionById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -53,13 +55,13 @@ public class TransactionController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Transaction> updateTransaction(
-            @PathVariable String id,
+            @PathVariable UUID id,
             @RequestBody Transaction transaction) {
         return ResponseEntity.ok(service.updateTransaction(id, transaction));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTransaction(@PathVariable String id) {
+    public ResponseEntity<Void> deleteTransaction(@PathVariable UUID id) {
         service.deleteTransaction(id);
         return ResponseEntity.noContent().build();
     }

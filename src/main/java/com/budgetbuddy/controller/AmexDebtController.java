@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/amex-debts")
@@ -23,7 +24,7 @@ public class AmexDebtController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AmexDebt> getAmexDebtById(@PathVariable String id) {
+    public ResponseEntity<AmexDebt> getAmexDebtById(@PathVariable UUID id) {
         return service.getAmexDebtById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -53,13 +54,13 @@ public class AmexDebtController {
 
     @PutMapping("/{id}")
     public ResponseEntity<AmexDebt> updateAmexDebt(
-            @PathVariable String id,
+            @PathVariable UUID id,
             @RequestBody AmexDebt debt) {
         return ResponseEntity.ok(service.updateAmexDebt(id, debt));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteAmexDebt(@PathVariable String id) {
+    public ResponseEntity<Void> deleteAmexDebt(@PathVariable UUID id) {
         service.deleteAmexDebt(id);
         return ResponseEntity.noContent().build();
     }

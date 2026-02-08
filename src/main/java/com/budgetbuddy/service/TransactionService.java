@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -17,7 +18,7 @@ public class TransactionService {
         return repository.findAll();
     }
 
-    public Optional<Transaction> getTransactionById(String id) {
+    public Optional<Transaction> getTransactionById(UUID id) {
         return repository.findById(id);
     }
 
@@ -37,7 +38,7 @@ public class TransactionService {
         return repository.save(transaction);
     }
 
-    public Transaction updateTransaction(String id, Transaction transaction) {
+    public Transaction updateTransaction(UUID id, Transaction transaction) {
         return repository.findById(id)
                 .map(existing -> {
                     existing.setDate(transaction.getDate());
@@ -50,7 +51,7 @@ public class TransactionService {
                 .orElseThrow(() -> new RuntimeException("Transaction not found"));
     }
 
-    public void deleteTransaction(String id) {
+    public void deleteTransaction(UUID id) {
         repository.deleteById(id);
     }
 }

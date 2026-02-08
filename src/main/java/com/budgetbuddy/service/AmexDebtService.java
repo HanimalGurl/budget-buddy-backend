@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -17,7 +18,7 @@ public class AmexDebtService {
         return repository.findAll();
     }
 
-    public Optional<AmexDebt> getAmexDebtById(String id) {
+    public Optional<AmexDebt> getAmexDebtById(UUID id) {
         return repository.findById(id);
     }
 
@@ -37,7 +38,7 @@ public class AmexDebtService {
         return repository.save(debt);
     }
 
-    public AmexDebt updateAmexDebt(String id, AmexDebt debt) {
+    public AmexDebt updateAmexDebt(UUID id, AmexDebt debt) {
         return repository.findById(id)
                 .map(existing -> {
                     existing.setStatementDate(debt.getStatementDate());
@@ -51,7 +52,7 @@ public class AmexDebtService {
                 .orElseThrow(() -> new RuntimeException("Amex Debt not found"));
     }
 
-    public void deleteAmexDebt(String id) {
+    public void deleteAmexDebt(UUID id) {
         repository.deleteById(id);
     }
 }
